@@ -6,7 +6,7 @@
 /*   By: alsmith <alsmith@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:46:16 by alsmith           #+#    #+#             */
-/*   Updated: 2026/12/08 16:06:50 by alsmith          ###   ########.fr       */
+/*   Updated: 2026/12/08 16:21:06 by alsmith          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,7 @@ size_t	ft_strlen(const char *str)
 	size_t	i;
 
 	i = 0;
-	while (str[i] != '\n' && str[i] != '\0')
-		i++;
-	if (str[i] == '\n')
+	while (str[i])
 		i++;
 	return (i);
 }
@@ -62,7 +60,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 		res[i] = s1[i];
 		i++;
 	}
-	while (i < len1 + len2 && i == '\n')
+	while (i < len1 + len2)
 	{
 		res[i] = s2[i - len1];
 		i++;
@@ -81,7 +79,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 		return (NULL);
 	slen = ft_strlen(s);
 	if (start >= slen)
-	len = 0;
+		len = 0;
 	else if (len > slen - start)
 		len = slen - start;
 	sub = (char *)malloc(sizeof(char) * (len + 1));
@@ -102,11 +100,10 @@ char	*save_rest(char *stash)
 	char	*newline;
 	char	*rest;
 	size_t	len;
-	size_t	i;
 
 	if (!stash)
 		return (NULL);
-	newline = ft_strchr (stash, '\n');
+	newline = ft_strchr(stash, '\n');
 	if (!newline || *(newline + 1) == '\0')
 	{
 		free(stash);
