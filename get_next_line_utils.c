@@ -6,7 +6,7 @@
 /*   By: alsmith <alsmith@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:46:16 by alsmith           #+#    #+#             */
-/*   Updated: 2026/12/07 16:29:20 by alsmith          ###   ########.fr       */
+/*   Updated: 2026/12/08 15:57:09 by alsmith          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,12 +23,13 @@ size_t	ft_strlen(const char *str)
 		i++;
 	return (i);
 }
+
 char	*ft_strchr(const char *s, int c)
 {
 	size_t	i;
 
 	i = 0;
-	while ((unsigned char)s[i])
+	while (s[i] != '\0')
 	{
 		if ((unsigned char)s[i] == (unsigned char)c)
 			return ((char *)&s[i]);
@@ -40,6 +41,7 @@ char	*ft_strchr(const char *s, int c)
 	else
 		return (NULL);
 }
+
 char	*ft_strjoin(char const *s1, char const *s2)
 {
 	char		*res;
@@ -60,7 +62,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 		res[i] = s1[i];
 		i++;
 	}
-	while (i < len1 + len2)
+	while (i < len1 + len2 && i == '\n')
 	{
 		res[i] = s2[i - len1];
 		i++;
@@ -68,21 +70,50 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	res[i] = '\0';
 	return (res);
 }
-void	*ft_calloc(size_t nmemb, size_t size)
-{
-	unsigned char	*ptr;
-	size_t			i;
 
-	if (size != 0 && nmemb > SIZE_MAX / size)
+char	*ft_substr(char const *s, unsigned int start, size_t len)
+{
+	char	*sub;
+	size_t	slen;
+	size_t	i;
+
+	if (!s)
 		return (NULL);
-	ptr = (unsigned char *)malloc(nmemb * size);
-	if (!ptr)
+	slen = ft_strlen(s);
+	if (start >= slen)
+	len = 0;
+	else if (len > slen - start)
+		len = slen - start;
+	sub = (char *)malloc(sizeof(char) * (len + 1));
+	if (!sub)
 		return (NULL);
 	i = 0;
-	while (i < nmemb * size)
+	while (i < len && s[start + i])
 	{
-		ptr[i] = 0;
+		sub[i] = s[start + i];
 		i++;
 	}
-	return (ptr);
+	sub[i] = '\0';
+	return (sub);
+}
+
+char	*save_rest(char *stash)
+{
+	char	*newline;
+	char	*rest;
+	size_t	len;
+	size_t	i;
+
+	if (!stash)
+		return (NULL);
+	newline = ft_strchr (stash, '\n');
+	if (!newline || *(newline + 1) =='\0')
+	{
+		free(stash);
+		return (NULL);
+	}
+	len = ft_strlen(newline + 1);
+	rest = ft_substr(newline + 1, 0, len);
+	free(stash);
+	return (rest);
 }

@@ -6,7 +6,7 @@
 /*   By: alsmith <alsmith@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:46:35 by alsmith           #+#    #+#             */
-/*   Updated: 2026/12/07 15:36:05 by alsmith          ###   ########.fr       */
+/*   Updated: 2026/12/08 15:48:48 by alsmith          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ char	*get_next_line(int fd);
 size_t	ft_strlen(const char *str);
 char	*ft_strchr(const char *s, int c);
 char	*ft_strjoin(char const *s1, char const *s2);
-void	*ft_calloc(size_t nmemb, size_t size);
-
+char	*ft_substr(char const *s, unsigned int start, size_t len);
+char	*save_rest(char *stash);
 
 #endif
