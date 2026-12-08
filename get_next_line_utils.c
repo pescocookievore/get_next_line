@@ -6,7 +6,7 @@
 /*   By: alsmith <alsmith@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:46:16 by alsmith           #+#    #+#             */
-/*   Updated: 2026/12/08 15:57:09 by alsmith          ###   ########.fr       */
+/*   Updated: 2026/12/08 16:06:50 by alsmith          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,7 +107,7 @@ char	*save_rest(char *stash)
 	if (!stash)
 		return (NULL);
 	newline = ft_strchr (stash, '\n');
-	if (!newline || *(newline + 1) =='\0')
+	if (!newline || *(newline + 1) == '\0')
 	{
 		free(stash);
 		return (NULL);

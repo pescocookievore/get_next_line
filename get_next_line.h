@@ -6,7 +6,7 @@
 /*   By: alsmith <alsmith@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:46:35 by alsmith           #+#    #+#             */
-/*   Updated: 2026/12/08 15:48:48 by alsmith          ###   ########.fr       */
+/*   Updated: 2026/12/08 16:08:44 by alsmith          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,9 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-# include <stdint.h>
 
 # ifndef BUFFER_SIZE
-# define BUFFER_SIZE 1000
+#  define BUFFER_SIZE 1000
 # endif
 
 char	*get_next_line(int fd);
