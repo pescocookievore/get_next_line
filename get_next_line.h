@@ -6,7 +6,7 @@
 /*   By: alsmith <alsmith@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:46:35 by alsmith           #+#    #+#             */
-/*   Updated: 2026/12/08 16:08:44 by alsmith          ###   ########.fr       */
+/*   Updated: 2026/12/09 16:38:48 by alsmith          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,6 @@ size_t	ft_strlen(const char *str);
 char	*ft_strchr(const char *s, int c);
 char	*ft_strjoin(char const *s1, char const *s2);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
-char	*save_rest(char *stash);
+char	*save_rest(char **stash, ssize_t status);
 
 #endif

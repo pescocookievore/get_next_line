@@ -6,7 +6,7 @@
 /*   By: alsmith <alsmith@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:46:16 by alsmith           #+#    #+#             */
-/*   Updated: 2026/12/08 16:21:06 by alsmith          ###   ########.fr       */
+/*   Updated: 2026/12/09 17:46:31 by alsmith          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,22 +22,20 @@ size_t	ft_strlen(const char *str)
 	return (i);
 }
 
-char	*ft_strchr(const char *s, int c)
+ssize_t	ft_strchr(const char *s, int c)
 {
 	size_t	i;
 
 	i = 0;
-	while (s[i] != '\0')
+	while (s[i])
 	{
-		if ((unsigned char)s[i] == (unsigned char)c)
-			return ((char *)&s[i]);
-		else
-			i++;
+		if (s[i] == (char)c)
+			return (i);
+		i++;
 	}
-	if ((unsigned char)s[i] == (unsigned char)c)
-		return ((char *)&s[i]);
-	else
-		return (NULL);
+	if ((char)c == '\0')
+		return (i);
+	return (-1);
 }
 
 char	*ft_strjoin(char const *s1, char const *s2)
@@ -95,22 +93,15 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	return (sub);
 }
 
-char	*save_rest(char *stash)
+char	*ft_update_stash(char *stash, char *content)
 {
-	char	*newline;
-	char	*rest;
-	size_t	len;
+	ssize_t	i;
 
-	if (!stash)
-		return (NULL);
-	newline = ft_strchr(stash, '\n');
-	if (!newline || *(newline + 1) == '\0')
+	i = 0;
+	while (content && content[i])
 	{
-		free(stash);
-		return (NULL);
+		stash[i] = content[i];
+		i++;
 	}
-	len = ft_strlen(newline + 1);
-	rest = ft_substr(newline + 1, 0, len);
-	free(stash);
-	return (rest);
+	stash[i] = '\0';
 }
