@@ -6,7 +6,7 @@
 /*   By: alsmith <alsmith@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:46:16 by alsmith           #+#    #+#             */
-/*   Updated: 2026/12/09 17:46:31 by alsmith          ###   ########.fr       */
+/*   Updated: 2026/12/11 19:27:18 by alsmith          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,15 +93,30 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	return (sub);
 }
 
-char	*ft_update_stash(char *stash, char *content)
+char	*ft_read_stash(int fd, char *stash, char *buffer)
 {
-	ssize_t	i;
+	char	*temp;
+	ssize_t	n;
 
-	i = 0;
-	while (content && content[i])
+	if (!stash)
+		stash = ft_substr("", 0, 0);
+	n = 1;
+	while (buffer && stash && n > 0 && ft_strchr(stash, '\n') == -1)
 	{
-		stash[i] = content[i];
-		i++;
+		n = read(fd, buffer, BUFFER_SIZE);
+		if (n > 0)
+		{
+			buffer[n] = '\0';
+			temp = ft_strjoin(stash, buffer);
+			free(stash);
+			stash = temp;
+		}
 	}
-	stash[i] = '\0';
+	if (!buffer || n < 0 || (stash && !*stash))
+	{
+		free(stash);
+		stash = NULL;
+	}
+	free(buffer);
+	return (stash);
 }
