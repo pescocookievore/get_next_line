@@ -12,6 +12,8 @@ char *get_next_line(int fd);
 
 Repeated calls to the function allow the caller to read a text file or standard input line by line. Each returned line includes the newline character (`\n`), when present. The function returns `NULL` when there is nothing left to read or when an error occurs.
 
+The project consists of a mandatory part and a bonus part. The bonus extends the function to manage multiple file descriptors independently using only one static variable.
+
 The main learning objectives are:
 
 - Understanding static variables and their lifetime.
@@ -19,6 +21,7 @@ The main learning objectives are:
 - Managing buffers, strings and dynamic memory allocation.
 - Handling end-of-file conditions and reading errors.
 - Reading efficiently without loading the entire file in advance.
+- Preserving independent reading states for multiple file descriptors (bonus).
 
 ## Instructions
 
@@ -29,10 +32,13 @@ The main learning objectives are:
 ├── get_next_line.c
 ├── get_next_line_utils.c
 ├── get_next_line.h
+├── get_next_line_bonus.c
+├── get_next_line_utils_bonus.c
+├── get_next_line_bonus.h
 └── README.md
 ```
 
-### Compilation
+### Compilation — Mandatory
 
 Create a separate test file named `main.c` containing a `main()` function that calls `get_next_line()`.
 
@@ -55,6 +61,17 @@ Run the test program:
 ```
 
 `BUFFER_SIZE` determines the maximum number of bytes requested from `read()` at a time. It does not determine the maximum length of a returned line.
+
+### Compilation — Bonus
+
+Create a separate test file named `main_bonus.c` that includes `get_next_line_bonus.h` and calls `get_next_line()` using multiple file descriptors.
+
+```bash
+cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 main_bonus.c get_next_line_bonus.c get_next_line_utils_bonus.c -o gnl_bonus
+./gnl_bonus
+```
+
+The `-D BUFFER_SIZE=42` option can also be omitted to use the default buffer size defined in the bonus header. Compile the mandatory and bonus versions separately, since both implement the same function.
 
 ### Usage
 
@@ -104,6 +121,46 @@ Reading in chunks also avoids deliberately loading the entire file into memory b
 
 Memory management is essential: temporary allocations must be released when no longer needed, and ownership of each returned line is transferred to the caller. Repeated string concatenation may introduce copying overhead for very long lines, depending on how the accumulation is implemented.
 
+## Bonus part
+
+### Requirements
+
+- Use only one static variable in `get_next_line()`.
+- Manage multiple file descriptors simultaneously without mixing their contents or losing their individual reading states.
+- Submit the three `_bonus` files at the root of the repository, in addition to the mandatory files.
+
+The bonus is assessed only if all mandatory requirements are satisfied without malfunctioning.
+
+### Multiple file descriptor approach
+
+The bonus extends the static-buffer approach by maintaining a separate reading state for each file descriptor within a single static variable. One way to achieve this is to use a static array of buffers indexed by the file descriptor (`fd`). An array counts as one static variable even though it contains multiple elements.
+
+The intended algorithm follows the same steps as the mandatory version, with the following differences:
+
+1. Validate the file descriptor, including its range if an array is used.
+2. Select the retained buffer associated with that file descriptor.
+3. Read and accumulate the next line using only the selected descriptor and its buffer.
+4. Preserve any unread characters in the corresponding buffer for future calls.
+5. At end-of-file or on error, handle the state of that descriptor without affecting the others.
+
+This allows calls to alternate between different file descriptors while preserving their independent reading states. Each returned line is dynamically allocated and must still be freed by the caller.
+
+### Example
+
+Assume three open files have been assigned file descriptors 3, 4 and 5, each containing two lines.
+
+| Call | Return value |
+| --- | --- |
+| `get_next_line(3)` | `"A1\n"` |
+| `get_next_line(4)` | `"B1\n"` |
+| `get_next_line(5)` | `"C1\n"` |
+| `get_next_line(3)` | `"A2\n"` |
+| `get_next_line(4)` | `"B2\n"` |
+| `get_next_line(5)` | `"C2\n"` |
+| `get_next_line(3)` | `NULL` |
+| `get_next_line(4)` | `NULL` |
+| `get_next_line(5)` | `NULL` |
+
 ## Testing
 
 Recommended test cases include:
@@ -118,6 +175,15 @@ Recommended test cases include:
 - Reading from standard input.
 - Memory leaks and invalid memory accesses.
 
+### Additional bonus tests
+
+- Alternate calls between two or more open file descriptors.
+- Read files with different line lengths and different numbers of lines.
+- Reach end-of-file on one descriptor while continuing to read from others.
+- Trigger a reading error on one descriptor and verify that the others remain unaffected.
+- Interleave standard input and regular files.
+- Repeat the tests with different buffer sizes and check for memory leaks and invalid memory accesses.
+
 ## Resources
 
 ### Documentation
@@ -128,9 +194,9 @@ Recommended test cases include:
 - [`malloc()` and `free()` — Linux manual](https://man7.org/linux/man-pages/man3/malloc.3.html)
 - [Storage duration and linkage in C — cppreference](https://en.cppreference.com/w/c/language/storage_duration.html)
 - [C strings — cppreference](https://en.cppreference.com/w/c/string/byte.html)
-- [Handling a File by its Descriptor in C](https://www.codequoi.com/en/handling-a-file-by-its-descriptor-in-c/l)
+- [Handling a File by its Descriptor in C](https://www.codequoi.com/en/handling-a-file-by-its-descriptor-in-c/)
 - [Local, Global and Static Variables in C](https://www.codequoi.com/en/local-global-static-variables-in-c/)
 
 ### Use of AI
 
-ChatGPT and Deepseek were used as learning and documentation aids to clarify the behaviour of `read()`, static buffers, preservation of unread characters between function calls and the organisation of the main function. ChatGPT in particular also provided illustrative code examples during the exploration of the implementation and assisted in drafting and structuring this README according to the subject requirements.
+ChatGPT and Deepseek were used as learning and documentation aids to clarify the behaviour of `read()`, static buffers, preservation of unread characters between function calls and the organisation of the main function. ChatGPT in particular also provided illustrative code examples during the exploration of the implementation and assisted in drafting and structuring this README according to the subject requirements, including the documentation of the bonus part.
