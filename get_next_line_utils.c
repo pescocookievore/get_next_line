@@ -6,7 +6,7 @@
 /*   By: alsmith <alsmith@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:46:16 by alsmith           #+#    #+#             */
-/*   Updated: 2026/12/11 19:27:18 by alsmith          ###   ########.fr       */
+/*   Updated: 2026/12/15 11:17:58 by alsmith          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,85 +38,55 @@ ssize_t	ft_strchr(const char *s, int c)
 	return (-1);
 }
 
-char	*ft_strjoin(char const *s1, char const *s2)
+char	*ft_append_line(char *line, char *stash, size_t len)
 {
-	char		*res;
-	size_t		len1;
-	size_t		len2;
-	size_t		i;
-
-	if (!s1 || !s2)
-		return (NULL);
-	len1 = ft_strlen(s1);
-	len2 = ft_strlen(s2);
-	res = (char *)malloc(sizeof(char) * (len1 + len2 + 1));
-	if (!res)
-		return (NULL);
-	i = 0;
-	while (i < len1)
-	{
-		res[i] = s1[i];
-		i++;
-	}
-	while (i < len1 + len2)
-	{
-		res[i] = s2[i - len1];
-		i++;
-	}
-	res[i] = '\0';
-	return (res);
-}
-
-char	*ft_substr(char const *s, unsigned int start, size_t len)
-{
-	char	*sub;
-	size_t	slen;
+	char	*new_line;
+	size_t	old_len;
 	size_t	i;
 
-	if (!s)
-		return (NULL);
-	slen = ft_strlen(s);
-	if (start >= slen)
-		len = 0;
-	else if (len > slen - start)
-		len = slen - start;
-	sub = (char *)malloc(sizeof(char) * (len + 1));
-	if (!sub)
-		return (NULL);
-	i = 0;
-	while (i < len && s[start + i])
+	old_len = 0;
+	if (line)
+		old_len = ft_strlen(line);
+	new_line = malloc(old_len + len + 1);
+	if (!new_line)
 	{
-		sub[i] = s[start + i];
+		free(line);
+		return (NULL);
+	}
+	i = -1;
+	while (++i < old_len)
+		new_line[i] = line[i];
+	while (i < old_len + len)
+	{
+		new_line[i] = stash[i - old_len];
 		i++;
 	}
-	sub[i] = '\0';
-	return (sub);
+	new_line[i] = '\0';
+	return (free(line), new_line);
 }
 
-char	*ft_read_stash(int fd, char *stash, char *buffer)
+int	ft_take_stash(char *stash, char **line)
 {
-	char	*temp;
-	ssize_t	n;
+	size_t	len;
+	size_t	i;
+	int		done;
 
-	if (!stash)
-		stash = ft_substr("", 0, 0);
-	n = 1;
-	while (buffer && stash && n > 0 && ft_strchr(stash, '\n') == -1)
+	len = ft_strchr(stash, '\n') + 1;
+	if (!len)
+		len = ft_strlen(stash);
+	done = (stash[len - 1] == '\n');
+	*line = ft_append_line(*line, stash, len);
+	if (!*line)
 	{
-		n = read(fd, buffer, BUFFER_SIZE);
-		if (n > 0)
-		{
-			buffer[n] = '\0';
-			temp = ft_strjoin(stash, buffer);
-			free(stash);
-			stash = temp;
-		}
+		stash[0] = '\0';
+		return (1);
 	}
-	if (!buffer || n < 0 || (stash && !*stash))
+	i = 0;
+	while (stash[len + i])
 	{
-		free(stash);
-		stash = NULL;
+		stash[i] = stash[len + i];
+		i++;
 	}
-	free(buffer);
-	return (stash);
+	stash[i] = '\0';
+	return (done);
 }

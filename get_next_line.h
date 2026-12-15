@@ -6,7 +6,7 @@
 /*   By: alsmith <alsmith@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:46:35 by alsmith           #+#    #+#             */
-/*   Updated: 2026/12/11 16:07:29 by alsmith          ###   ########.fr       */
+/*   Updated: 2026/12/15 17:11:14 by alsmith          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,14 +18,13 @@
 # include <fcntl.h>
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 10
+#  define BUFFER_SIZE 100000
 # endif
 
 char	*get_next_line(int fd);
 size_t	ft_strlen(const char *str);
-ssize_t  ft_strchr(const char *s, int c);
-char	*ft_strjoin(char const *s1, char const *s2);
-char	*ft_substr(char const *s, unsigned int start, size_t len);
-char	*ft_read_stash(int fd, char *stash, char *buffer);
+ssize_t	ft_strchr(const char *s, int c);
+char	*ft_append_line(char *line, char *stash, size_t len);
+int		ft_take_stash(char *stash, char **line);
 
 #endif
