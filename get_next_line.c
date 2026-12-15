@@ -6,7 +6,7 @@
 /*   By: alsmith <alsmith@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:45:52 by alsmith           #+#    #+#             */
-/*   Updated: 2026/12/15 15:19:05 by alsmith          ###   ########.fr       */
+/*   Updated: 2026/12/15 17:36:50 by alsmith          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,25 +40,25 @@ char	*get_next_line(int fd)
 	}
 }
 
-#include "get_next_line.h"
-#include <stdio.h>
-#include <fcntl.h>
+// #include "get_next_line.h"
+// #include <stdio.h>
+// #include <fcntl.h>
 
-int	main(void)
-{
-	int		fd;
-	char	*line;
+// int	main(void)
+// {
+// 	int		fd;
+// 	char	*line;
 
-	fd = open("sleepy.txt", O_RDONLY);
-	if (fd == -1)
-		return (1);
-	line = get_next_line(fd);
-	while (line)
-	{
-		printf("%s", line);
-		free(line);
-		line = get_next_line(fd);
-	}
-	close(fd);
-	return (0);
-}
+// 	fd = open("sleepy.txt", O_RDONLY);
+// 	if (fd == -1)
+// 		return (1);
+// 	line = get_next_line(fd);
+// 	while (line)
+// 	{
+// 		printf("%s", line);
+// 		free(line);
+// 		line = get_next_line(fd);
+// 	}
+// 	close(fd);
+// 	return (0);
+// }
