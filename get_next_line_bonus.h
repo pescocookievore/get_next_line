@@ -6,12 +6,12 @@
 /*   By: alsmith <alsmith@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:35:39 by alsmith           #+#    #+#             */
-/*   Updated: 2026/12/15 18:37:08 by alsmith          ###   ########.fr       */
+/*   Updated: 2026/12/17 13:08:20 by alsmith          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_BONUS_H
-#define GET_NEXT_LINE_BONUS_H
+# define GET_NEXT_LINE_BONUS_H
 
 # include <unistd.h>
 # include <stdlib.h>
