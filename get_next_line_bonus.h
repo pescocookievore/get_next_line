@@ -6,7 +6,7 @@
 /*   By: alsmith <alsmith@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:35:39 by alsmith           #+#    #+#             */
-/*   Updated: 2026/12/17 13:08:20 by alsmith          ###   ########.fr       */
+/*   Updated: 2026/12/17 13:50:28 by alsmith          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,11 @@
 #  define BUFFER_SIZE 100000
 # endif
 
-# define MAX_FD 1024
+# if BUFFER_SIZE > 1000000
+#  define MAX_FD 64
+# else
+#  define MAX_FD 1024
+# endif
 
 char	*get_next_line(int fd);
 size_t	ft_strlen(const char *str);
